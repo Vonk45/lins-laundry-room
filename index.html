@@ -18,10 +18,13 @@ canvas{display:block;width:100%;height:100%}
 #dims line{stroke:#1d2b4d;stroke-width:2}
 #dims rect{fill:#1d2b4d}
 #dims text{fill:#fff;font:600 14px Figtree,sans-serif;text-anchor:middle;dominant-baseline:central}
-header{position:absolute;left:20px;top:16px;pointer-events:none;max-width:60%}
-h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.05;font-weight:800;text-wrap:balance}
-header p{margin:6px 0 0;font-size:15px}
-header.in{background:var(--card);padding:8px 14px;border-radius:12px}header.in h1{font-size:18px}header.in p{display:none}
+header{position:absolute;left:24px;top:14px;pointer-events:none;max-width:60%}
+h1{margin:0;width:fit-content;font-weight:400;line-height:1}
+h1 b{display:block;font:400 clamp(44px,5.4vw,64px)/1.25 Pacifico,"Brush Script MT",cursive;color:var(--on);margin-bottom:-.12em;padding-right:.1em}
+h1 span{display:block;font-size:clamp(12px,1.3vw,15px);font-weight:600;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+#line{display:block;width:clamp(150px,16vw,190px);height:auto;margin-top:8px;overflow:visible}
+header p{margin:8px 0 0;font-size:14px;opacity:.8;white-space:nowrap}
+header.in{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:2px 16px 4px 14px;border-radius:16px;box-shadow:0 1px 2px #1d2b4d1f,0 8px 26px #1d2b4d26}header.in h1{display:flex;align-items:baseline;gap:9px}header.in h1 b{font-size:25px;line-height:1.5;margin:0;padding:0}header.in h1 span{font-size:11px;letter-spacing:.2em}header.in p,header.in #line{display:none}
 button{font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
 button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
 button:focus-visible,#stage:focus-visible{outline:3px solid var(--on);outline-offset:2px}
@@ -75,7 +78,7 @@ aside p{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var
 [hidden]{display:none!important}
 </style></head><body>
 <div id="stage" tabindex="0" role="application" aria-label="3D laundry room. Drag or use the arrow keys to rotate, plus and minus to zoom, tap a door to open it."><canvas id="c"></canvas><svg id="dims" aria-hidden="true"></svg></div>
-<header id="hd"><h1>Lin's laundry room</h1><p>Drag to rotate. Tap any door to open it.</p></header>
+<header id="hd"><h1><b>Lin's </b><span>laundry room</span></h1><svg id="line" viewBox="0 0 180 34" aria-hidden="true"><path d="M2 4Q90 17 178 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><g stroke-linejoin="round" stroke-width="2"><path d="M34 10l6-2q3 3 7 1l6 2 4 6-5 3-2-2v12H37V17l-2 1-4-3z" fill="#e39a8c" stroke="#e39a8c"/><path d="M79 12l6-1q4 3 8 0l6 1 4 6-5 3-2-2v12H81V19l-2 2-5-3z" fill="#5f7bab" stroke="#5f7bab"/><path d="M126 10l6-1q4 2 7-1l6 1 5 5-4 4-2-1v12h-15V18l-2 1-4-4z" fill="#e3b04f" stroke="#e3b04f"/></g></svg><p>Drag to rotate. Tap any door to open it.</p></header>
 <div id="msg">Building the room…</div>
 <button id="open" aria-expanded="false" aria-controls="list">Where things go</button>
 <aside id="list" hidden><h2>Everything in the photos has a home</h2><ul id="items"></ul>
