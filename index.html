@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lin's laundry room</title>
-<meta name="claude:search" content="An interactive 3D model of a small dream laundry room, 5 ft 9 in by 9 ft with a 9 ft 11 in ceiling. Orbit the cutaway or stand inside and look around, tap cabinets and machines to open them, change the cabinet color to any of five presets or anything on a color wheel, pick from six ceiling lights, dim the lights, show sizes and find where each item is stored. Blue cabinets, oak counter, floral wallpaper; like a dollhouse or room planner.">
+<meta name="claude:search" content="An interactive 3D model of a small dream laundry room, 5 ft 9 in by 9 ft with a 9 ft 11 in ceiling. Orbit the cutaway or stand inside and look around, tap cabinets and machines to open them, change the cabinet color to any of five presets or anything on a color wheel, pick from six practical ceiling lights, dim the lights, show sizes and find where each item is stored. Blue cabinets, oak counter, floral wallpaper; like a dollhouse or room planner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Pacifico&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f0d5cc,#25304c);--ink:light-dark(#1d2b4d,#fbeee8);--card:light-dark(#fffaf6,#18213a);--line:light-dark(#dcbdb2,#46537a);--on:light-dark(#2f4a86,#f3c3b4);--onink:light-dark(#fff,#18213a)}
@@ -130,7 +130,7 @@ const knitB=tex(1.2,1.2,64,64,(g,w)=>{fill(g,'#555',w,w);g.strokeStyle='#fff';g.
 
 /* ---------- materials ---------- */
 const M=(color,rough=.6,o={})=>new T.MeshStandardMaterial({color,roughness:rough,envMapIntensity:.5,...o});
-const cab=M('#5f7bab',.5),cabIn=M('#eadcc8',.7),white=M('#f7f3ec',.55),wall=M('#f1eadf',.92),ceil=M('#faf6ef',.95),
+const cab=M('#5f7bab',.5),cabIn=M('#eadcc8',.7),white=M('#f7f3ec',.55),wall=M('#f1eadf',.92),ceil=M('#e6e1d9',.95),
  oak=M('#fff',.5,{map:oakT}),brass=M('#c99a4c',.28,{metalness:1,envMapIntensity:1.1}),knob=brass.clone(),chrome=M('#c9ccd0',.2,{metalness:1,envMapIntensity:1}),
  floorM=M('#d8d6d6',.5,{map:floorT}),tileM=M('#fff',.14,{map:tileT,bumpMap:tileB,bumpScale:.6,envMapIntensity:.8}),bead=M('#fff',.6,{map:beadT}),paper=M('#fff',.9,{map:paperT}),
  rug=M('#fff',1,{map:rugT}),weave=M('#fff',.85,{map:weaveT}),enamel=M('#fbfbfa',.25,{envMapIntensity:.8}),black=M('#14161a',.18,{envMapIntensity:1}),
@@ -367,25 +367,21 @@ function merge(g){const inv=new T.Matrix4().copy(g.matrixWorld).invert(),bins=ne
 [...Object.values(movers).map(m=>m.g),...root.children.filter(c=>!c.userData.act)].forEach(merge);
 
 /* ---------- ceiling light fixtures ---------- */
+// Metal parts share the handle finish, so they always match the cabinets.
 // name, icon, light color, area the light comes from [x, width, z, length], build(group). Only the chosen one is shown.
 const LX=37,LZ=47,wide=[30,34,10,88];
-const stem=(g,m,a,b,r)=>{const p=new T.Vector3(...a),d=new T.Vector3(...b).sub(p),o=add(g,new T.CylinderGeometry(r,r,d.length(),12),m);o.position.copy(p).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())};
-const wovenM=M('#fff',.85,{map:weaveT,side:T.DoubleSide});
 // Frosted glass: bright in the middle and darker toward its edge, so it stands out against the white ceiling
-const frost=new T.MeshStandardMaterial({color:'#a5a09a',emissive:'#fff0d8',emissiveIntensity:1.4,roughness:.35,envMapIntensity:.5});
+const frost=new T.MeshStandardMaterial({color:'#a5a09a',emissive:'#fff0d8',emissiveIntensity:1.4,roughness:.35,envMapIntensity:.5,side:T.DoubleSide});
 frost.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=smoothstep(.0,.95,abs(dot(normalize(normal),normalize(vViewPosition))))*.95+.05;')};
 const trim=M('#8d8c8a',.45);
 const fixtures=[
- ['Gold drum','<path d="M5 8h16v9H5z"/><path d="M4 8h18M4 17h18M13 8V4M9 4h8"/>','#fff6ec',wide,g=>{cyl(g,brass,LX,H-.5,LZ,7.6,1);cyl(g,lampG,LX,H-3,LZ,7,4.4);cyl(g,brass,LX,H-5.3,LZ,7.2,.4)}],
- ['Long bar light','<path d="M2 9h22v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM2 6h22"/>','#eceff8',[33,16,16,68],g=>{B(g,trim,LX-3.2,H-.9,24,LX+3.2,H,72,.2);B(g,frost,LX-2.7,H-3.1,24.8,LX+2.7,H-.8,71.2,1.1);for(const z of[24,71])B(g,trim,LX-3,H-3.4,z,LX+3,H-.5,z+1,.35)}],
- ['Glass globe','<circle cx="13" cy="16" r="7"/><path d="M13 9V4M9 4h8"/>','#fff4e6',wide,g=>{cyl(g,brass,LX,H-.45,LZ,3,.9);cyl(g,brass,LX,H-3,LZ,.35,5);cyl(g,brass,LX,H-5.6,LZ,2.5,1.1,'y',1.5);ball(g,frost,LX,H-11,LZ,5.7)}],
- ['Woven shade','<path d="M4 19c0-7 4-10 9-10s9 3 9 10zM13 9V3M9 19c0-5 1-8 4-10 3 2 4 5 4 10M5 14h16"/>','#ffecd4',wide,g=>{cyl(g,brass,LX,H-.4,LZ,2.6,.8);cyl(g,dark,LX,H-4,LZ,.14,7);
-  const pts=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;pts.push(new T.Vector2(1.3+7.7*Math.sin(a),8.6*Math.cos(a)))}const o=new T.LatheGeometry(pts,48),u=o.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*48,u.getY(i)*14);add(g,o,wovenM,LX,H-16,LZ);
-  add(g,new T.TorusGeometry(9,.35,10,48),oak,LX,H-16,LZ,Math.PI/2);cyl(g,oak,LX,H-7.4,LZ,1.5,.7);cyl(g,brass,LX,H-9,LZ,.8,2.6);ball(g,lampG,LX,H-12,LZ,1.9,2.3,1.9)}],
- ['Spotlights','<path d="M2 5h22M6 5v4M13 5v4M20 5v4M4 9h4l1 8H3zM11 9h4l1 8h-6zM18 9h4l1 8h-6z"/>','#fffaf0',[32,20,22,56],g=>{B(g,black,LX-.8,H-1,27,LX+.8,H,69,.12);
-  [31,42.6,54.3,65.5].forEach((z,i)=>{const a=i%2?.55:-.55,sx=Math.sin(a),cy=-Math.cos(a),y=H-5;cyl(g,black,LX,H-2.4,z,.3,3);const o=k=>[LX+sx*k,y+cy*k,z,0,0,a];add(g,new T.CylinderGeometry(1.8,1.8,5,28),black,...o(0));add(g,new T.CylinderGeometry(1.45,1.45,.12,28),lampG,...o(2.52))})}],
- ['Gold branches','<path d="M13 3v10M13 13 5 7M13 13l8-6M13 13H4M13 13h9M13 13l-6 7M13 13l6 7"/><circle cx="4" cy="6" r="1.6"/><circle cx="22" cy="6" r="1.6"/><circle cx="3" cy="13" r="1.6"/><circle cx="23" cy="13" r="1.6"/><circle cx="6" cy="21" r="1.6"/><circle cx="20" cy="21" r="1.6"/>','#fff1de',wide,g=>{const y=H-10;cyl(g,brass,LX,H-.45,LZ,2.8,.9);cyl(g,brass,LX,H-5,LZ,.3,9);ball(g,brass,LX,y,LZ,1.5);
-  for(let i=0;i<10;i++){const a=i*Math.PI/5+.3,e=i%2?.42:-.5,d=[Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)],P=k=>[LX+d[0]*k,y+d[1]*k,LZ+d[2]*k];stem(g,brass,P(1),P(7.4),.17);stem(g,brass,P(6.6),P(7.8),.5);ball(g,frost,...P(8.7),1.25)}}]
+ ['Round LED','<path d="M3 9h20v4c0 2-3 3-10 3S3 15 3 13zM3 9V7h20v2"/>','#fbfaff',wide,g=>{cyl(g,knob,LX,H-.7,LZ,7.7,1.4,'y',7.7,56);cyl(g,frost,LX,H-1.5,LZ,7,.5,'y',6.7,56)}],
+ ['Schoolhouse globe','<path d="M9 4h8v3H9zM10 7c-4 2-6 4-6 7s2 6 9 6 9-3 9-6-2-5-6-7"/>','#fff4e6',wide,g=>{cyl(g,knob,LX,H-.4,LZ,3.8,.8);cyl(g,knob,LX,H-1.8,LZ,3.1,2.4,'y',2.5);
+  const pts=[[2.3,0],[2.3,-.7],[3.4,-1.3],[5.2,-2.3],[6.2,-3.5],[6.4,-4.5],[6,-5.7],[4.9,-7],[3.1,-8],[1.3,-8.45],[0,-8.5]].map(q=>new T.Vector3(...q,0)),v=new T.CatmullRomCurve3(pts).getPoints(40).map(q=>new T.Vector2(Math.max(0,q.x),q.y));add(g,new T.LatheGeometry(v,48),frost,LX,H-2.4,LZ)}],
+ ['Long LED bar','<path d="M2 9h22v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM2 6h22"/>','#eceff8',[33,16,16,68],g=>{B(g,trim,LX-3.2,H-.9,24,LX+3.2,H,72,.2);B(g,frost,LX-2.7,H-3.1,24.8,LX+2.7,H-.8,71.2,1.1);for(const z of[24,71])B(g,knob,LX-3,H-3.4,z,LX+3,H-.5,z+1,.35)}],
+ ['Flat LED panel','<path d="M7 6h12l5 13H2zM8.5 9h9l3 7.5h-15z"/>','#f8f8fd',[20,38,18,60],g=>{const a=12;B(g,knob,LX-a,H-1.5,LZ-a,LX+a,H,LZ+a,.12);B(g,frost,LX-a+.7,H-1.62,LZ-a+.7,LX+a-.7,H-1.2,LZ+a-.7,.05)}],
+ ['Recessed lights','<ellipse cx="7" cy="8" rx="4" ry="2.5"/><ellipse cx="19" cy="8" rx="4" ry="2.5"/><ellipse cx="7" cy="18" rx="4" ry="2.5"/><ellipse cx="19" cy="18" rx="4" ry="2.5"/>','#fdfaf6',[30,24,10,88],g=>{for(const z of[14,41,68,95]){cyl(g,knob,42,H-.12,z,3.3,.24,'y',3.2,40);cyl(g,frost,42,H-.2,z,2.75,.2,'y',2.75,40)}}],
+ ['Glass dome','<path d="M4 9h18c0 6-4 9-9 9S4 15 4 9zM3 9V6h20v3M13 18v2"/>','#fff8ef',wide,g=>{cyl(g,knob,LX,H-.6,LZ,7.2,1.2,'y',6.9,56);add(g,new T.SphereGeometry(1,40,16,0,Math.PI*2,Math.PI/2,Math.PI/2),frost,LX,H-1.2,LZ).scale.set(6.6,4.2,6.6);cyl(g,knob,LX,H-5.6,LZ,.45,.7);ball(g,knob,LX,H-6,LZ,.4)}]
 ].map(([name,icon,color,area,build],i)=>{const g=G(shell.ceil);build(g);g.updateMatrixWorld(true);merge(g);g.children.forEach(m=>m.castShadow=false);g.visible=!i;return{name,icon,color,area,g}});
 shell.ceil.children.forEach(m=>{if(m.material===ceil)m.castShadow=false});
 let fixture=fixtures[0];
@@ -532,7 +528,7 @@ $('open').onclick=()=>tog($('list').hidden);
 addEventListener('keydown',e=>{if(e.key==='Escape'){tog(false);openPick(false)}});
 const ro=new ResizeObserver(size);ro.observe(stage);
 document.fonts?.load('130px Pacifico').then(()=>document.fonts.load('600 50px Figtree')).then(()=>{art();dirty()}).catch(()=>{});
-mark();label();size();$('msg').hidden=true;
+top_.color.set(fixture.color);frost.emissive.set(fixture.color);mark();label();size();$('msg').hidden=true;
 window.room={get metal(){return'#'+knob.color.getHexString()},get hue(){return'#'+cab.color.getHexString()},get c0(){return{...c,vx,vy,view}},go:(v)=>{c={...V[v]};to=null;view=v;mark();dirty()},V,c:o=>{Object.assign(c,o);to=null;dirty()},movers,finish(m){for(const q of Object.values(movers)){q.t=q.to;q.set(q.g,q.t)}cancelAnimationFrame(raf);raf=0;n=0;place();for(let i=0;i<m;i++)sample();dims();cancelAnimationFrame(raf);raf=1;return gl.info.render.calls}};
 }
 }
