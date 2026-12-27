@@ -5,7 +5,7 @@
 <meta name="claude:search" content="An interactive 3D model of a small dream laundry room, 5 ft 9 in by 9 ft with a 9 ft 11 in ceiling. Orbit the cutaway or stand inside and look around, tap cabinets and machines to open them, change the cabinet color to any of five presets or anything on a color wheel, pick from five practical ceiling lights, dim the lights, show sizes and find where each item is stored. Blue cabinets, oak counter, floral wallpaper; like a dollhouse or room planner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Pacifico&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f0d5cc,#25304c);--ink:light-dark(#1d2b4d,#fbeee8);--card:light-dark(#fffaf6,#18213a);--line:light-dark(#dcbdb2,#46537a);--on:light-dark(#2f4a86,#f3c3b4);--onink:light-dark(#fff,#18213a)}
+:root{color-scheme:light dark;--bg:light-dark(#f0d5cc,#25304c);--ink:light-dark(#1d2b4d,#fbeee8);--card:light-dark(#fffaf6,#18213a);--line:light-dark(#dcbdb2,#46537a);--on:light-dark(#2f4a86,#f3c3b4);--onink:light-dark(#fff,#18213a);--glass:light-dark(#fffaf6eb,#18213aeb);--tint:light-dark(#2f4a861f,#f3c3b42b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -25,18 +25,27 @@ header.in{background:var(--card);padding:8px 14px;border-radius:12px}header.in h
 button{font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
 button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}
 button:focus-visible,#stage:focus-visible{outline:3px solid var(--on);outline-offset:2px}
-footer{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px;display:grid;gap:8px;pointer-events:none}
-.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;width:fit-content;max-width:100%;margin-inline:auto;padding:3px}
-.row>*{flex:none}
-#sw,#hw,#lt{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 6px}
-#sw button,#hw button,#lt button{min-width:40px;width:40px;padding:0;border:0;background:none;display:grid;place-items:center}
-#sw i,#hw i{width:26px;height:26px;border-radius:50%;border:1px solid #0003}
-#sw [aria-pressed=true] i,#hw [aria-pressed=true] i{outline:3px solid var(--on);outline-offset:2px}
-#lt svg{width:34px;height:34px;padding:4px;border-radius:9px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-#lt [aria-pressed=true] svg{outline:3px solid var(--on);outline-offset:-1px}
+footer{position:absolute;left:0;right:0;bottom:0;padding:0 12px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;pointer-events:none}
+footer>*{pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 1px 2px #1d2b4d1f,0 8px 26px #1d2b4d26;max-width:100%}
+#dock{display:flex;padding:5px;gap:2px}
+#dock button{min-width:64px;min-height:52px;padding:5px 6px 4px;border:0;border-radius:13px;background:none;color:var(--ink);display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;line-height:1.2}
+#dock svg,#lt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#dock i{width:22px;height:22px;margin:1px;border-radius:50%;box-shadow:inset 0 0 0 1px #8889}
+#dock .bar{width:1px;margin:10px 5px;background:var(--line)}
+#dock [aria-expanded=true]{background:var(--tint)}
+#dock [aria-pressed=true]{background:var(--on);color:var(--onink)}
+#tray{padding:6px}
+.set{display:flex;align-items:center;gap:2px}
+.set button{border:0;background:none;border-radius:12px;min-width:44px;padding:0}
+#views button{padding:0 13px;font-size:14px}
+#views [aria-pressed=true],#lt [aria-pressed=true]{background:var(--tint);color:inherit;box-shadow:inset 0 0 0 1.5px var(--on)}
+#sw button,#hw button,#lt button{display:grid;place-items:center}
+#sw i,#hw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #8889}
+#sw [aria-pressed=true],#hw [aria-pressed=true]{background:none}
+#sw [aria-pressed=true] i,#hw [aria-pressed=true] i{outline:2px solid var(--on);outline-offset:3px}
 #sw .any{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
-#sw span,#hw span,#lt span{font-size:14px;font-weight:600;padding:0 4px 0 6px}
-.opts{flex-wrap:wrap;justify-content:center}
+.now{font-size:14px;font-weight:600;min-width:112px;padding:0 10px}
+@media(hover:hover){#dock button:not([aria-pressed=true]):hover,#views button:hover,#lt button:hover{background:var(--tint)}}
 #pick{position:absolute;right:16px;bottom:132px;width:216px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;display:grid;gap:10px}
 #pick h2{margin:0;font-size:16px;line-height:44px}
 #pick .top{display:flex;justify-content:space-between;align-items:center;margin:-6px -8px -6px 0}
@@ -62,7 +71,7 @@ aside li button{width:100%;text-align:left;white-space:normal;border:0;border-to
 aside li b{display:block;font-weight:600}
 aside p{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;pointer-events:none}
-@media(max-width:640px){header{left:16px}aside{left:12px;right:12px;width:auto;top:auto;bottom:180px;max-height:46%}.row{margin-inline:0}.opts{justify-content:flex-start}#sw span,#hw span,#lt span{min-width:68px}.opts>button{padding:0 11px;font-size:15px}.opts{gap:6px}#pick{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:auto 1fr;column-gap:18px}#pick .top{grid-column:1/-1}#wheel{width:148px;height:148px}#pick .ctl{align-content:center}}
+@media(max-width:640px){header{left:16px}aside{left:12px;right:12px;width:auto;top:auto;bottom:90px;max-height:46%}footer{padding-inline:8px}#dock{width:100%;max-width:430px;gap:3px;padding:4px}#dock button{flex:1;min-width:0;padding-inline:1px;font-size:11.5px}#dock .bar{margin-inline:2px}#views{display:grid;grid-template-columns:repeat(3,1fr)}.set:not(#views){display:flex;flex-wrap:wrap;justify-content:center}.now{order:-1;flex-basis:100%;text-align:center;padding-top:3px}#pick{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:auto 1fr;column-gap:18px}#pick .top{grid-column:1/-1}#wheel{width:148px;height:148px}#pick .ctl{align-content:center}}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="stage" tabindex="0" role="application" aria-label="3D laundry room. Drag or use the arrow keys to rotate, plus and minus to zoom, tap a door to open it."><canvas id="c"></canvas><svg id="dims" aria-hidden="true"></svg></div>
@@ -71,8 +80,8 @@ aside p{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var
 <button id="open" aria-expanded="false" aria-controls="list">Where things go</button>
 <aside id="list" hidden><h2>Everything in the photos has a home</h2><ul id="items"></ul>
 <p>The room is 5'9" by 9' with a 9'11" ceiling, as measured. The machines (27" wide, 30" deep, 39" tall), the 30" door and the outlet and vent spots are estimates from the photos, so measure those before buying cabinets.</p></aside>
-<footer><div class="row" id="views" role="group" aria-label="Views"></div>
-<div class="row opts" role="group" aria-label="Room options"><button id="all">Open everything</button><button id="cozy" aria-pressed="false">Cozy light</button><button id="size" aria-pressed="false">Sizes</button><div id="sw" role="group" aria-label="Cabinet color"></div><div id="hw" role="group" aria-label="Handle color"></div><div id="lt" role="group" aria-label="Ceiling light"></div></div></footer>
+<footer><div id="tray"><div class="set" id="views" role="group" aria-label="Views"></div><div class="set" id="sw" role="group" aria-label="Cabinet color" hidden></div><div class="set" id="hw" role="group" aria-label="Handle color" hidden></div><div class="set" id="lt" role="group" aria-label="Ceiling light" hidden></div></div>
+<div id="dock" role="toolbar" aria-label="Room options"><button data-tab="views" aria-controls="views" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>View</span></button><button data-tab="sw" aria-controls="sw" aria-expanded="false"><i></i><span>Cabinets</span></button><button data-tab="hw" aria-controls="hw" aria-expanded="false"><i></i><span>Handles</span></button><button data-tab="lt" aria-controls="lt" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span>Light</span></button><div class="bar"></div><button id="all" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V4l9-1.5V21M15 5h3v16M12 12v1.5"/></svg><span>Doors</span></button><button id="cozy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Cozy</span></button><button id="size" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span>Sizes</span></button></div></footer>
 <section id="pick" aria-label="Any cabinet color" hidden><div class="top"><h2>Any color</h2><button id="shut" aria-label="Close color wheel">×</button></div>
 <div id="wheel" tabindex="0" role="slider" aria-label="Color wheel. Left and right change the color, up and down change how strong it is." aria-valuemin="0" aria-valuemax="360"><canvas width="344" height="344"></canvas><span id="dot"></span></div>
 <div class="ctl"><label>Brightness<input id="bri" type="range" min="0" max="100"></label>
@@ -487,22 +496,22 @@ stage.addEventListener('keydown',e=>{const f={arrowleft:()=>turn(-18,0),arrowrig
 $('views').innerHTML=names.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('');
 $('views').onclick=e=>{const b=e.target.closest('button');if(b)go(V[b.dataset.v],b.dataset.v)};
 const cabs=()=>Object.entries(movers).filter(([k])=>k!=='door'),anyOpen=()=>cabs().some(([,m])=>m.to>.5);
-const label=()=>{$('all').textContent=anyOpen()?(innerWidth<641?'Close all':'Close everything'):innerWidth<641?'Open all':'Open everything'};
+const label=()=>{const o=anyOpen();$('all').setAttribute('aria-pressed',o);$('all').setAttribute('aria-label',o?'Doors: close them all':'Doors: open them all');$('all').title=o?'Close every door and drawer':'Open every door and drawer'};
 $('all').onclick=()=>{const v=anyOpen()?0:1;cabs().forEach(([,m])=>m.to=v);label();dirty()};
 $('cozy').onclick=e=>{cozy=1-cozy;e.currentTarget.setAttribute('aria-pressed',!!cozy);dirty()};
 $('size').onclick=e=>{show=!show;e.currentTarget.setAttribute('aria-pressed',show);$('dims').classList.toggle('on',show);dirty()};
 const cols=[['Sweater blue','#5f7bab'],['Blush','#d9a498'],['Sage','#8fa088'],['Cream','#efe6d8'],['Deep navy','#2c3b60']];
-$('sw').innerHTML='<span>Cabinets</span>'+cols.map(([t,h],i)=>`<button aria-label="${t} cabinets" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('')+'<button id="any" aria-label="Any color: open the color wheel" title="Any color" aria-pressed="false" aria-expanded="false" aria-controls="pick"><i class="any"></i></button>';
+$('sw').innerHTML=cols.map(([t,h],i)=>`<button aria-label="${t} cabinets" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('')+'<button id="any" aria-label="Any color: open the color wheel" title="Any color" aria-pressed="false" aria-expanded="false" aria-controls="pick"><i class="any"></i></button><span class="now" aria-live="polite"></span>';
 // Color wheel. Angle is the hue, distance from the middle is how strong the color is, and the slider is its brightness.
 let hsv=[0,0,1];const wheel=$('wheel'),bri=$('bri'),nums=[...$('rgb').querySelectorAll('input')];
 const toRgb=([h,q,v])=>[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*q*Math.max(0,Math.min(k,4-k,1))))});
 const toHsv=([a,b,c],old)=>{const v=Math.max(a,b,c),d=v-Math.min(a,b,c);return[d?((v===a?(b-c)/d:v===b?(c-a)/d+2:(a-b)/d+4)*60+360)%360:old[0],v?d/v:old[1],v/255]};
 // Handle finishes: name, color, roughness, metalness
 const metals=[['Brass','#c99a4c',.28,1],['Silver','#d3d6da',.24,1],['Matte black','#26282c',.55,.3]];
-$('hw').innerHTML='<span>Handles</span>'+metals.map(([t,h],i)=>`<button aria-label="${t} handles" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('');
+$('hw').innerHTML=metals.map(([t,h],i)=>`<button aria-label="${t} handles" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('')+'<span class="now" aria-live="polite"></span>';
 $('hw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('hw').querySelectorAll('button')],[,h,ro,me]=metals[q.indexOf(b)];knob.color.set(h);knob.roughness=ro;knob.metalness=me;q.forEach(x=>x.setAttribute('aria-pressed',x===b));dirty()};
 // Ceiling lights. If the light is out of sight, for example in the cutaway, the view moves to where it can be seen.
-$('lt').innerHTML='<span>Light</span>'+fixtures.map((f,i)=>`<button aria-label="${f.name} ceiling light" title="${f.name}" aria-pressed="${!i}"><svg viewBox="0 0 26 26" aria-hidden="true">${f.icon}</svg></button>`).join('');
+$('lt').innerHTML=fixtures.map((f,i)=>`<button aria-label="${f.name} ceiling light" title="${f.name}" aria-pressed="${!i}"><svg viewBox="0 0 26 26" aria-hidden="true">${f.icon}</svg></button>`).join('')+'<span class="now" aria-live="polite"></span>';
 const lampSeen=()=>{if(!shell.ceil.visible)return false;const p=new T.Vector3(LX*IN,(H-8)*IN,LZ*IN).project(cam);return p.z<1&&Math.abs(p.x)<.85&&Math.abs(p.y)<.9};
 $('lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('lt').querySelectorAll('button')];fixture=fixtures[q.indexOf(b)];fixtures.forEach(f=>f.g.visible=f===fixture);top_.color.set(fixture.color);frost.emissive.set(fixture.color);q.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!to&&!lampSeen())go(V.lamp,'lamp');dirty()};
 const press=i=>[...$('sw').querySelectorAll('button')].forEach((q,j)=>q.setAttribute('aria-pressed',i===j));
@@ -510,7 +519,7 @@ const press=i=>[...$('sw').querySelectorAll('button')].forEach((q,j)=>q.setAttri
   const w=g.createRadialGradient(172,172,0,172,172,172);w.addColorStop(0,'#fff');w.addColorStop(1,'#fff0');g.fillStyle=w;g.fillRect(0,0,344,344)}
 function showPick(skip){const c=toRgb(hsv),a=hsv[0]*Math.PI/180,full=toRgb([hsv[0],hsv[1],1]);$('dot').style.cssText=`left:${50+50*hsv[1]*Math.cos(a)}%;top:${50+50*hsv[1]*Math.sin(a)}%;background:rgb(${c})`;
   bri.value=Math.round(hsv[2]*100);bri.style.background=`linear-gradient(90deg,#000,rgb(${full}))`;nums.forEach((n,i)=>{if(n!==skip)n.value=c[i]});wheel.setAttribute('aria-valuenow',Math.round(hsv[0]));wheel.setAttribute('aria-valuetext',`Red ${c[0]}, green ${c[1]}, blue ${c[2]}`)}
-function useHsv(skip){const c=toRgb(hsv);cab.color.set(`rgb(${c})`);press(cols.length);showPick(skip);dirty()}
+function useHsv(skip){const c=toRgb(hsv);cab.color.set(`rgb(${c})`);press(cols.length);showPick(skip);sync();dirty()}
 const setHex=h=>{hsv=toHsv([1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hsv);showPick()};setHex(cols[0][1]);
 const openPick=v=>{if(v)tog(false);$('pick').hidden=!v;$('pick').style.bottom=innerWidth>640?document.querySelector('footer').offsetHeight+8+'px':'';$('any').setAttribute('aria-expanded',v)};
 $('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='any'){openPick($('pick').hidden);return}const i=[...$('sw').querySelectorAll('button')].indexOf(b);cab.color.set(cols[i][1]);setHex(cols[i][1]);press(i);dirty()};
@@ -526,7 +535,14 @@ $('items').innerHTML=items.map(([a,b])=>`<li><button><b>${a}</b>${b}</button></l
 $('items').onclick=e=>{const b=e.target.closest('li');if(!b)return;const it=items[[...$('items').children].indexOf(b)];cabs().forEach(([,m])=>m.to=0);it[3].forEach(k=>setM(k,1));label();go(V[it[2]],it[2]);if(innerWidth<641)tog(false)};
 const tog=v=>{if(v)openPick(false);$('list').hidden=!v;$('list').style.bottom=innerWidth>640?'':document.querySelector('footer').offsetHeight+'px';$('open').setAttribute('aria-expanded',v);$('open').textContent=v?'Close list':'Where things go'};
 $('open').onclick=()=>tog($('list').hidden);
-addEventListener('keydown',e=>{if(e.key==='Escape'){tog(false);openPick(false)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pick').hidden)openPick(false);else if(!$('list').hidden)tog(false);else openTab('')}});
+// Bottom bar: one set of options shows at a time. Pressing its button again puts it away.
+const tabs=[...$('dock').querySelectorAll('[data-tab]')],onOf=k=>$(k).querySelector('[aria-pressed=true]');
+function sync(){const w=onOf('sw'),h=onOf('hw'),l=onOf('lt');$('sw').lastChild.textContent=w.id==='any'?'Your color':w.title;$('hw').lastChild.textContent=h.title;$('lt').lastChild.textContent=l.title;
+  tabs[1].firstChild.style.background=w.id==='any'?`rgb(${toRgb(hsv)})`:w.firstChild.style.background;tabs[2].firstChild.style.background=h.firstChild.style.background;const s=tabs[3].firstChild;s.setAttribute('viewBox','0 0 26 26');s.innerHTML=l.firstChild.innerHTML}
+const openTab=k=>{openPick(false);for(const t of tabs){const v=t.dataset.tab===k;t.setAttribute('aria-expanded',v);$(t.dataset.tab).hidden=!v}$('tray').hidden=!k;if(k&&innerWidth<641)tog(false)};
+$('dock').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)openTab(t.getAttribute('aria-expanded')==='true'?'':t.dataset.tab)});
+$('tray').addEventListener('click',sync);sync();
 const ro=new ResizeObserver(size);ro.observe(stage);
 document.fonts?.load('130px Pacifico').then(()=>document.fonts.load('600 50px Figtree')).then(()=>{art();dirty()}).catch(()=>{});
 top_.color.set(fixture.color);frost.emissive.set(fixture.color);mark();label();size();$('msg').hidden=true;
