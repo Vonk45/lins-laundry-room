@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lin's laundry room</title>
-<meta name="claude:search" content="An interactive 3D model of a small dream laundry room, 5 ft 9 in by 9 ft with a 9 ft 11 in ceiling. Orbit the cutaway or stand inside and look around, tap cabinets and machines to open them, change the cabinet color to any of five presets or anything on a color wheel, dim the lights, show sizes and find where each item is stored. Blue cabinets, oak counter, floral wallpaper; like a dollhouse or room planner.">
+<meta name="claude:search" content="An interactive 3D model of a small dream laundry room, 5 ft 9 in by 9 ft with a 9 ft 11 in ceiling. Orbit the cutaway or stand inside and look around, tap cabinets and machines to open them, change the cabinet color to any of five presets or anything on a color wheel, pick from six ceiling lights, dim the lights, show sizes and find where each item is stored. Blue cabinets, oak counter, floral wallpaper; like a dollhouse or room planner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Pacifico&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f0d5cc,#25304c);--ink:light-dark(#1d2b4d,#fbeee8);--card:light-dark(#fffaf6,#18213a);--line:light-dark(#dcbdb2,#46537a);--on:light-dark(#2f4a86,#f3c3b4);--onink:light-dark(#fff,#18213a)}
@@ -28,12 +28,14 @@ button:focus-visible,#stage:focus-visible{outline:3px solid var(--on);outline-of
 footer{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px;display:grid;gap:8px;pointer-events:none}
 .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;width:fit-content;max-width:100%;margin-inline:auto;padding:3px}
 .row>*{flex:none}
-#sw,#hw{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 6px}
-#sw button,#hw button{min-width:40px;width:40px;padding:0;border:0;background:none;display:grid;place-items:center}
+#sw,#hw,#lt{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 6px}
+#sw button,#hw button,#lt button{min-width:40px;width:40px;padding:0;border:0;background:none;display:grid;place-items:center}
 #sw i,#hw i{width:26px;height:26px;border-radius:50%;border:1px solid #0003}
 #sw [aria-pressed=true] i,#hw [aria-pressed=true] i{outline:3px solid var(--on);outline-offset:2px}
+#lt svg{width:34px;height:34px;padding:4px;border-radius:9px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#lt [aria-pressed=true] svg{outline:3px solid var(--on);outline-offset:-1px}
 #sw .any{background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
-#sw span,#hw span{font-size:14px;font-weight:600;padding:0 4px 0 6px}
+#sw span,#hw span,#lt span{font-size:14px;font-weight:600;padding:0 4px 0 6px}
 .opts{flex-wrap:wrap;justify-content:center}
 #pick{position:absolute;right:16px;bottom:132px;width:216px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;display:grid;gap:10px}
 #pick h2{margin:0;font-size:16px;line-height:44px}
@@ -60,7 +62,7 @@ aside li button{width:100%;text-align:left;white-space:normal;border:0;border-to
 aside li b{display:block;font-weight:600}
 aside p{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;pointer-events:none}
-@media(max-width:640px){header{left:16px}aside{left:12px;right:12px;width:auto;top:auto;bottom:180px;max-height:46%}.row{margin-inline:0}.opts{justify-content:flex-start}#sw span,#hw span{min-width:68px}#pick{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:auto 1fr;column-gap:18px}#pick .top{grid-column:1/-1}#wheel{width:148px;height:148px}#pick .ctl{align-content:center}}
+@media(max-width:640px){header{left:16px}aside{left:12px;right:12px;width:auto;top:auto;bottom:180px;max-height:46%}.row{margin-inline:0}.opts{justify-content:flex-start}#sw span,#hw span,#lt span{min-width:68px}.opts>button{padding:0 11px;font-size:15px}.opts{gap:6px}#pick{left:8px;right:8px;bottom:8px;width:auto;grid-template-columns:auto 1fr;column-gap:18px}#pick .top{grid-column:1/-1}#wheel{width:148px;height:148px}#pick .ctl{align-content:center}}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="stage" tabindex="0" role="application" aria-label="3D laundry room. Drag or use the arrow keys to rotate, plus and minus to zoom, tap a door to open it."><canvas id="c"></canvas><svg id="dims" aria-hidden="true"></svg></div>
@@ -70,7 +72,7 @@ aside p{font-size:14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var
 <aside id="list" hidden><h2>Everything in the photos has a home</h2><ul id="items"></ul>
 <p>The room is 5'9" by 9' with a 9'11" ceiling, as measured. The machines (27" wide, 30" deep, 39" tall), the 30" door and the outlet and vent spots are estimates from the photos, so measure those before buying cabinets.</p></aside>
 <footer><div class="row" id="views" role="group" aria-label="Views"></div>
-<div class="row opts" role="group" aria-label="Room options"><button id="all">Open everything</button><button id="cozy" aria-pressed="false">Cozy light</button><button id="size" aria-pressed="false">Sizes</button><div id="sw" role="group" aria-label="Cabinet color"></div><div id="hw" role="group" aria-label="Handle color"></div></div></footer>
+<div class="row opts" role="group" aria-label="Room options"><button id="all">Open everything</button><button id="cozy" aria-pressed="false">Cozy light</button><button id="size" aria-pressed="false">Sizes</button><div id="sw" role="group" aria-label="Cabinet color"></div><div id="hw" role="group" aria-label="Handle color"></div><div id="lt" role="group" aria-label="Ceiling light"></div></div></footer>
 <section id="pick" aria-label="Any cabinet color" hidden><div class="top"><h2>Any color</h2><button id="shut" aria-label="Close color wheel">×</button></div>
 <div id="wheel" tabindex="0" role="slider" aria-label="Color wheel. Left and right change the color, up and down change how strong it is." aria-valuemin="0" aria-valuemax="360"><canvas width="344" height="344"></canvas><span id="dot"></span></div>
 <div class="ctl"><label>Brightness<input id="bri" type="range" min="0" max="100"></label>
@@ -181,6 +183,8 @@ B(shell.door,white,DX0-2.6,0,0,DX0,DH+2.6,.7);B(shell.door,white,DX1,0,0,DX1+2.6
 B(shell.door,white,26.6,45,0,30.6,49.6,.3,.1);B(shell.door,cabIn,27.4,46,.2,28.4,48.6,.5,.05);B(shell.door,cabIn,28.9,46,.2,29.9,48.6,.5,.05);
 // Ceiling, with an opening for the A/C vent (x 51.4 to 56.8, z 57 to 65.2)
 for(const [a,b,c,d] of [[0,0,51.4,L],[56.8,0,W,L],[51.4,0,56.8,57],[51.4,65.2,56.8,L]])B(shell.ceil,ceil,a,H,b,c,H+3,d,.004);
+// One smooth face under those four pieces, so no seams show
+{const q=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]].map(p=>new T.Vector2(...p)),s=new T.Shape(q(0,0,W,L));s.holes.push(new T.Path(q(51.4,57,56.8,65.2)));add(shell.ceil,new T.ShapeGeometry(s),ceil,0,H-.02,0,Math.PI/2)}
 B(shell.hall,hallF,-20,-1,-60,100,-.4,-4.5,.05);B(shell.hall,hallM,-20,-1,-64,100,H,-60,.05);B(shell.hall,hallM,-22,-1,-60,-20,H,-4.5);B(shell.hall,hallM,100,-1,-60,102,H,-4.5);B(shell.hall,hallM,-20,96,-60,100,98,-4.5);
 // opposite wall: beadboard, cap and base
 B(shell.opp,bead,W-.6,0,0,W,46,L,.01);B(shell.opp,white,W-1.5,46,0,W,47.3,L,.15);B(shell.opp,white,W-1,0,0,W,5.5,L,.15);
@@ -190,8 +194,7 @@ mover('door',[DX1,0,0],g=>{const z0=-1.4,z1=0;const f=(x0,y0,x1,y1)=>B(g,white,x
   B(g,white,DX0+4,8,z0+.4,DX1-4,DH-5,z1-.4,.02);B(g,white,DX0+6.5,10.5,z0+.15,DX1-6.5,32,z1-.15,.25);B(g,white,DX0+6.5,42,z0+.15,DX1-6.5,DH-7,z1-.15,.25);
   for(const s of[-1,1]){const z=s>0?z1+1.6:z0-1.6;ball(g,black,DX0+2.6,37,z,1.05,1.05,.8);cyl(g,black,DX0+2.6,37,s>0?z1+.4:z0-.4,.4,1.6,'z')}},swing(1.52),shell.door,1);
 
-/* ---------- ceiling: light, the existing A/C vent and exhaust fan ---------- */
-const lamp=G(shell.ceil);cyl(lamp,brass,37,H-.5,47,7.6,1);const shade=cyl(lamp,lampG,37,H-3,47,7,4.4);cyl(lamp,brass,37,H-5.3,47,7.2,.4);
+/* ---------- ceiling: the existing A/C vent and exhaust fan ---------- */
 // Exhaust fan cover: square with a wide flat frame, seven thin square slots and a button in the middle. Size and place worked out from the photos.
 {const VX=20.3,VZ=71,g=shell.ceil,ventM=M('#e4ddd0',.5),edge=M('#b9ae9d',1),slot=M('#1d1a18',1,{envMapIntensity:0});
   const ring=(m,a,b,y0,y1,r)=>{B(g,m,VX-a,y0,VZ-a,VX+a,y1,VZ-b,r);B(g,m,VX-a,y0,VZ+b,VX+a,y1,VZ+a,r);B(g,m,VX-a,y0,VZ-b,VX-b,y1,VZ+b,r);B(g,m,VX+b,y0,VZ-b,VX+a,y1,VZ+b,r)};
@@ -363,6 +366,30 @@ function merge(g){const inv=new T.Matrix4().copy(g.matrixWorld).invert(),bins=ne
     const e=new T.Mesh(out,m);e.castShadow=!m.transparent&&m!==led&&m!==lampG;e.receiveShadow=true;if(g.userData.act)e.userData.act=g.userData.act;g.add(e)}}
 [...Object.values(movers).map(m=>m.g),...root.children.filter(c=>!c.userData.act)].forEach(merge);
 
+/* ---------- ceiling light fixtures ---------- */
+// name, icon, light color, area the light comes from [x, width, z, length], build(group). Only the chosen one is shown.
+const LX=37,LZ=47,wide=[30,34,10,88];
+const stem=(g,m,a,b,r)=>{const p=new T.Vector3(...a),d=new T.Vector3(...b).sub(p),o=add(g,new T.CylinderGeometry(r,r,d.length(),12),m);o.position.copy(p).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())};
+const wovenM=M('#fff',.85,{map:weaveT,side:T.DoubleSide});
+// Frosted glass: bright in the middle and darker toward its edge, so it stands out against the white ceiling
+const frost=new T.MeshStandardMaterial({color:'#a5a09a',emissive:'#fff0d8',emissiveIntensity:1.4,roughness:.35,envMapIntensity:.5});
+frost.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=smoothstep(.0,.95,abs(dot(normalize(normal),normalize(vViewPosition))))*.95+.05;')};
+const trim=M('#8d8c8a',.45);
+const fixtures=[
+ ['Gold drum','<path d="M5 8h16v9H5z"/><path d="M4 8h18M4 17h18M13 8V4M9 4h8"/>','#fff6ec',wide,g=>{cyl(g,brass,LX,H-.5,LZ,7.6,1);cyl(g,lampG,LX,H-3,LZ,7,4.4);cyl(g,brass,LX,H-5.3,LZ,7.2,.4)}],
+ ['Long bar light','<path d="M2 9h22v5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM2 6h22"/>','#eceff8',[33,16,16,68],g=>{B(g,trim,LX-3.2,H-.9,24,LX+3.2,H,72,.2);B(g,frost,LX-2.7,H-3.1,24.8,LX+2.7,H-.8,71.2,1.1);for(const z of[24,71])B(g,trim,LX-3,H-3.4,z,LX+3,H-.5,z+1,.35)}],
+ ['Glass globe','<circle cx="13" cy="16" r="7"/><path d="M13 9V4M9 4h8"/>','#fff4e6',wide,g=>{cyl(g,brass,LX,H-.45,LZ,3,.9);cyl(g,brass,LX,H-3,LZ,.35,5);cyl(g,brass,LX,H-5.6,LZ,2.5,1.1,'y',1.5);ball(g,frost,LX,H-11,LZ,5.7)}],
+ ['Woven shade','<path d="M4 19c0-7 4-10 9-10s9 3 9 10zM13 9V3M9 19c0-5 1-8 4-10 3 2 4 5 4 10M5 14h16"/>','#ffecd4',wide,g=>{cyl(g,brass,LX,H-.4,LZ,2.6,.8);cyl(g,dark,LX,H-4,LZ,.14,7);
+  const pts=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;pts.push(new T.Vector2(1.3+7.7*Math.sin(a),8.6*Math.cos(a)))}const o=new T.LatheGeometry(pts,48),u=o.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*48,u.getY(i)*14);add(g,o,wovenM,LX,H-16,LZ);
+  add(g,new T.TorusGeometry(9,.35,10,48),oak,LX,H-16,LZ,Math.PI/2);cyl(g,oak,LX,H-7.4,LZ,1.5,.7);cyl(g,brass,LX,H-9,LZ,.8,2.6);ball(g,lampG,LX,H-12,LZ,1.9,2.3,1.9)}],
+ ['Spotlights','<path d="M2 5h22M6 5v4M13 5v4M20 5v4M4 9h4l1 8H3zM11 9h4l1 8h-6zM18 9h4l1 8h-6z"/>','#fffaf0',[32,20,22,56],g=>{B(g,black,LX-.8,H-1,27,LX+.8,H,69,.12);
+  [31,42.6,54.3,65.5].forEach((z,i)=>{const a=i%2?.55:-.55,sx=Math.sin(a),cy=-Math.cos(a),y=H-5;cyl(g,black,LX,H-2.4,z,.3,3);const o=k=>[LX+sx*k,y+cy*k,z,0,0,a];add(g,new T.CylinderGeometry(1.8,1.8,5,28),black,...o(0));add(g,new T.CylinderGeometry(1.45,1.45,.12,28),lampG,...o(2.52))})}],
+ ['Gold branches','<path d="M13 3v10M13 13 5 7M13 13l8-6M13 13H4M13 13h9M13 13l-6 7M13 13l6 7"/><circle cx="4" cy="6" r="1.6"/><circle cx="22" cy="6" r="1.6"/><circle cx="3" cy="13" r="1.6"/><circle cx="23" cy="13" r="1.6"/><circle cx="6" cy="21" r="1.6"/><circle cx="20" cy="21" r="1.6"/>','#fff1de',wide,g=>{const y=H-10;cyl(g,brass,LX,H-.45,LZ,2.8,.9);cyl(g,brass,LX,H-5,LZ,.3,9);ball(g,brass,LX,y,LZ,1.5);
+  for(let i=0;i<10;i++){const a=i*Math.PI/5+.3,e=i%2?.42:-.5,d=[Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)],P=k=>[LX+d[0]*k,y+d[1]*k,LZ+d[2]*k];stem(g,brass,P(1),P(7.4),.17);stem(g,brass,P(6.6),P(7.8),.5);ball(g,frost,...P(8.7),1.25)}}]
+].map(([name,icon,color,area,build],i)=>{const g=G(shell.ceil);build(g);g.updateMatrixWorld(true);merge(g);g.children.forEach(m=>m.castShadow=false);g.visible=!i;return{name,icon,color,area,g}});
+shell.ceil.children.forEach(m=>{if(m.material===ceil)m.castShadow=false});
+let fixture=fixtures[0];
+
 /* ---------- light ---------- */
 {const e=new T.Scene(),b=(c,i,x,y,z,w,h,d)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);e.add(m)};
  b('#d6d0ca',.55,0,0,0,10,8,14);b('#fff8f0',7,0,3.8,0,2.4,.1,5);b('#ffffff',2.2,4.8,1,0,.1,3,5);b('#ffe2bd',2,-4.8,0,3,.1,1,5);
@@ -374,10 +401,10 @@ let cozy=0;
 const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
 // Each sample moves the lights over their real area; averaged together they give soft shadows.
 function light(i){const u=i?hal(i,2):.5,v=i?hal(i,3):.5,w=i?hal(i,5):.5;
-  top_.position.set((30+u*34)*IN,(100+w*10)*IN,(10+v*88)*IN);top_.intensity=(cozy?1.1:6.4);hemi.intensity=cozy?.22:1.0;
+  const A=fixture.area;top_.position.set((A[0]+u*A[1])*IN,(100+w*10)*IN,(A[2]+v*A[3])*IN);top_.intensity=(cozy?1.1:6.4);hemi.intensity=cozy?.22:1.0;
   for(const q of strips){const z=(q.a+v*(q.b-q.a))*IN;q.s.position.set(12*IN,q.y*IN,z);q.s.target.position.set(9*IN,0,z);q.s.intensity=cozy?2.6:1.1}
   scene.traverse(o=>{if(o.isMesh)o.material.envMapIntensity=(o.material.userData.e??=o.material.envMapIntensity)*(cozy?.35:1)});
-  lampG.emissiveIntensity=cozy?.5:1.4}
+  lampG.emissiveIntensity=frost.emissiveIntensity=cozy?.5:1.4}
 
 /* ---------- sampled renderer ---------- */
 const cam=new T.PerspectiveCamera(40,1,.03,40);
@@ -463,7 +490,7 @@ stage.addEventListener('keydown',e=>{const f={arrowleft:()=>turn(-18,0),arrowrig
 $('views').innerHTML=names.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('');
 $('views').onclick=e=>{const b=e.target.closest('button');if(b)go(V[b.dataset.v],b.dataset.v)};
 const cabs=()=>Object.entries(movers).filter(([k])=>k!=='door'),anyOpen=()=>cabs().some(([,m])=>m.to>.5);
-const label=()=>{$('all').textContent=anyOpen()?'Close everything':'Open everything'};
+const label=()=>{$('all').textContent=anyOpen()?(innerWidth<641?'Close all':'Close everything'):innerWidth<641?'Open all':'Open everything'};
 $('all').onclick=()=>{const v=anyOpen()?0:1;cabs().forEach(([,m])=>m.to=v);label();dirty()};
 $('cozy').onclick=e=>{cozy=1-cozy;e.currentTarget.setAttribute('aria-pressed',!!cozy);dirty()};
 $('size').onclick=e=>{show=!show;e.currentTarget.setAttribute('aria-pressed',show);$('dims').classList.toggle('on',show);dirty()};
@@ -477,6 +504,10 @@ const toHsv=([a,b,c],old)=>{const v=Math.max(a,b,c),d=v-Math.min(a,b,c);return[d
 const metals=[['Brass','#c99a4c',.28,1],['Silver','#d3d6da',.24,1],['Matte black','#26282c',.55,.3]];
 $('hw').innerHTML='<span>Handles</span>'+metals.map(([t,h],i)=>`<button aria-label="${t} handles" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('');
 $('hw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('hw').querySelectorAll('button')],[,h,ro,me]=metals[q.indexOf(b)];knob.color.set(h);knob.roughness=ro;knob.metalness=me;q.forEach(x=>x.setAttribute('aria-pressed',x===b));dirty()};
+// Ceiling lights. If the light is out of sight, for example in the cutaway, the view moves to where it can be seen.
+$('lt').innerHTML='<span>Light</span>'+fixtures.map((f,i)=>`<button aria-label="${f.name} ceiling light" title="${f.name}" aria-pressed="${!i}"><svg viewBox="0 0 26 26" aria-hidden="true">${f.icon}</svg></button>`).join('');
+const lampSeen=()=>{if(!shell.ceil.visible)return false;const p=new T.Vector3(LX*IN,(H-8)*IN,LZ*IN).project(cam);return p.z<1&&Math.abs(p.x)<.85&&Math.abs(p.y)<.9};
+$('lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('lt').querySelectorAll('button')];fixture=fixtures[q.indexOf(b)];fixtures.forEach(f=>f.g.visible=f===fixture);top_.color.set(fixture.color);frost.emissive.set(fixture.color);q.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!to&&!lampSeen())go(V.lamp,'lamp');dirty()};
 const press=i=>[...$('sw').querySelectorAll('button')].forEach((q,j)=>q.setAttribute('aria-pressed',i===j));
 {const g=wheel.firstChild.getContext('2d'),q=g.createConicGradient(0,172,172);for(let i=0;i<=6;i++)q.addColorStop(i/6,`hsl(${i*60} 100% 50%)`);g.fillStyle=q;g.fillRect(0,0,344,344);
   const w=g.createRadialGradient(172,172,0,172,172,172);w.addColorStop(0,'#fff');w.addColorStop(1,'#fff0');g.fillStyle=w;g.fillRect(0,0,344,344)}
@@ -493,7 +524,7 @@ wheel.onkeydown=e=>{const d={ArrowRight:[4,0],ArrowLeft:[-4,0],ArrowUp:[0,.04],A
 bri.oninput=()=>{hsv[2]=bri.value/100;useHsv()};
 nums.forEach(n=>{n.oninput=()=>{hsv=toHsv(nums.map(q=>clamp(Math.round(+q.value||0),0,255)),hsv);useHsv(n)};n.onblur=()=>showPick()});
 const items=[['Dyson DC33, mop and step ladder','Tall cabinet by the door','store',['tallA']],['Bucket, carpet cleaner and handheld vacuum','Two shelves above the Dyson','store',['tallA']],['Dirty laundry','Three-bag sorter that slides out under the counter','sorter',['sorter']],['Washer and dryer','Same wall and same hookups, pushed about 5" toward the far wall','mach',[]],['A/C vent','Same ceiling spot as in the photos, by the wall across from the machines','vent',[]],['Exhaust fan','Ceiling, just in front of the upper cabinets','fan',[]],['Ironing board and iron','Slim cabinet on the opposite wall','back',['iron']],['Air drying','Rod rack folds down over the aisle, or hang on the oak rod','rack',['rack']],['Cleaning sprays','Upper cabinet, behind doors','mach',['upA']],['Paper towels','Top row, up to the ceiling','high',['topFA','topMA']],['Small bin','On the floor under the drying rack','back',[]],['Detergent','On the counter, with refills in jars on the lit shelf','mach',[]]];
-V.fan=A(47,66,36,-.68,.88,0,58);V.vent=A(36,78,38,.66,.82,0,46);V.rack=A(41,68,12,.26,-.42,0,80);V.sorter=A(62,64,33,-1.35,-.78,0,76);V.high=A(65,66,76,-1.75,.38,0,82);
+V.lamp=A(58,62,7,-.44,.66,0,74);V.fan=A(47,66,36,-.68,.88,0,58);V.vent=A(36,78,38,.66,.82,0,46);V.rack=A(41,68,12,.26,-.42,0,80);V.sorter=A(62,64,33,-1.35,-.78,0,76);V.high=A(65,66,76,-1.75,.38,0,82);
 $('items').innerHTML=items.map(([a,b])=>`<li><button><b>${a}</b>${b}</button></li>`).join('');
 $('items').onclick=e=>{const b=e.target.closest('li');if(!b)return;const it=items[[...$('items').children].indexOf(b)];cabs().forEach(([,m])=>m.to=0);it[3].forEach(k=>setM(k,1));label();go(V[it[2]],it[2]);if(innerWidth<641)tog(false)};
 const tog=v=>{if(v)openPick(false);$('list').hidden=!v;$('list').style.bottom=innerWidth>640?'':document.querySelector('footer').offsetHeight+'px';$('open').setAttribute('aria-expanded',v);$('open').textContent=v?'Close list':'Where things go'};
@@ -501,7 +532,7 @@ $('open').onclick=()=>tog($('list').hidden);
 addEventListener('keydown',e=>{if(e.key==='Escape'){tog(false);openPick(false)}});
 const ro=new ResizeObserver(size);ro.observe(stage);
 document.fonts?.load('130px Pacifico').then(()=>document.fonts.load('600 50px Figtree')).then(()=>{art();dirty()}).catch(()=>{});
-mark();size();$('msg').hidden=true;
+mark();label();size();$('msg').hidden=true;
 window.room={get metal(){return'#'+knob.color.getHexString()},get hue(){return'#'+cab.color.getHexString()},get c0(){return{...c,vx,vy,view}},go:(v)=>{c={...V[v]};to=null;view=v;mark();dirty()},V,c:o=>{Object.assign(c,o);to=null;dirty()},movers,finish(m){for(const q of Object.values(movers)){q.t=q.to;q.set(q.g,q.t)}cancelAnimationFrame(raf);raf=0;n=0;place();for(let i=0;i<m;i++)sample();dims();cancelAnimationFrame(raf);raf=1;return gl.info.render.calls}};
 }
 }
