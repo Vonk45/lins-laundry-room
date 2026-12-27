@@ -510,10 +510,11 @@ const toHsv=([a,b,c],old)=>{const v=Math.max(a,b,c),d=v-Math.min(a,b,c);return[d
 const metals=[['Brass','#c99a4c',.28,1],['Silver','#d3d6da',.24,1],['Matte black','#26282c',.55,.3]];
 $('hw').innerHTML=metals.map(([t,h],i)=>`<button aria-label="${t} handles" title="${t}" aria-pressed="${!i}"><i style="background:${h}"></i></button>`).join('')+'<span class="now" aria-live="polite"></span>';
 $('hw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('hw').querySelectorAll('button')],[,h,ro,me]=metals[q.indexOf(b)];knob.color.set(h);knob.roughness=ro;knob.metalness=me;q.forEach(x=>x.setAttribute('aria-pressed',x===b));dirty()};
-// Ceiling lights. If the light is out of sight, for example in the cutaway, the view moves to where it can be seen.
+// Ceiling lights. Opening the choices or picking one turns the view up to the light, unless it is already in clear view.
 $('lt').innerHTML=fixtures.map((f,i)=>`<button aria-label="${f.name} ceiling light" title="${f.name}" aria-pressed="${!i}"><svg viewBox="0 0 26 26" aria-hidden="true">${f.icon}</svg></button>`).join('')+'<span class="now" aria-live="polite"></span>';
-const lampSeen=()=>{if(!shell.ceil.visible)return false;const p=new T.Vector3(LX*IN,(H-8)*IN,LZ*IN).project(cam);return p.z<1&&Math.abs(p.x)<.85&&Math.abs(p.y)<.9};
-$('lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('lt').querySelectorAll('button')];fixture=fixtures[q.indexOf(b)];fixtures.forEach(f=>f.g.visible=f===fixture);top_.color.set(fixture.color);frost.emissive.set(fixture.color);q.forEach(x=>x.setAttribute('aria-pressed',x===b));if(!to&&!lampSeen())go(V.lamp,'lamp');dirty()};
+const lampSeen=()=>{if(!shell.ceil.visible)return false;const p=new T.Vector3(LX*IN,(H-8)*IN,LZ*IN).project(cam);return p.z<1&&Math.abs(p.x)<.85&&Math.abs(p.y)<.9&&c.pitch>.3};
+const faceLamp=()=>{if(to?view!=='lamp':!lampSeen())go(V.lamp,'lamp')};
+$('lt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=[...$('lt').querySelectorAll('button')];fixture=fixtures[q.indexOf(b)];fixtures.forEach(f=>f.g.visible=f===fixture);top_.color.set(fixture.color);frost.emissive.set(fixture.color);q.forEach(x=>x.setAttribute('aria-pressed',x===b));faceLamp();dirty()};
 const press=i=>[...$('sw').querySelectorAll('button')].forEach((q,j)=>q.setAttribute('aria-pressed',i===j));
 {const g=wheel.firstChild.getContext('2d'),q=g.createConicGradient(0,172,172);for(let i=0;i<=6;i++)q.addColorStop(i/6,`hsl(${i*60} 100% 50%)`);g.fillStyle=q;g.fillRect(0,0,344,344);
   const w=g.createRadialGradient(172,172,0,172,172,172);w.addColorStop(0,'#fff');w.addColorStop(1,'#fff0');g.fillStyle=w;g.fillRect(0,0,344,344)}
@@ -541,7 +542,7 @@ const tabs=[...$('dock').querySelectorAll('[data-tab]')],onOf=k=>$(k).querySelec
 function sync(){const w=onOf('sw'),h=onOf('hw'),l=onOf('lt');$('sw').lastChild.textContent=w.id==='any'?'Your color':w.title;$('hw').lastChild.textContent=h.title;$('lt').lastChild.textContent=l.title;
   tabs[1].firstChild.style.background=w.id==='any'?`rgb(${toRgb(hsv)})`:w.firstChild.style.background;tabs[2].firstChild.style.background=h.firstChild.style.background;const s=tabs[3].firstChild;s.setAttribute('viewBox','0 0 26 26');s.innerHTML=l.firstChild.innerHTML}
 const openTab=k=>{openPick(false);for(const t of tabs){const v=t.dataset.tab===k;t.setAttribute('aria-expanded',v);$(t.dataset.tab).hidden=!v}$('tray').hidden=!k;if(k&&innerWidth<641)tog(false)};
-$('dock').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)openTab(t.getAttribute('aria-expanded')==='true'?'':t.dataset.tab)});
+$('dock').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){const k=t.getAttribute('aria-expanded')==='true'?'':t.dataset.tab;openTab(k);if(k==='lt')faceLamp()}});
 $('tray').addEventListener('click',sync);sync();
 const ro=new ResizeObserver(size);ro.observe(stage);
 document.fonts?.load('130px Pacifico').then(()=>document.fonts.load('600 50px Figtree')).then(()=>{art();dirty()}).catch(()=>{});
